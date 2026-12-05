@@ -90,7 +90,7 @@
     </div>
     <div class="countdown" id="countdown"></div>
     <div class="langs">
-      <button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="ko">한국어</button><button data-lang="zh">中文</button>
+      <button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="ko">한국어</button><button data-lang="zh">中文</button><button data-lang="tw">繁體</button>
     </div>
   </header>
 
@@ -144,49 +144,49 @@ const IMG = {
  witcher:"assets/nom/witcher4.jpg"
 };
 const CATS = [
- {key:"goty", en:"Game of the Year", ja:"Game of the Year（年間最優秀）", ko:"올해의 게임", zh:"年度最佳游戏",
+ {key:"goty", en:"Game of the Year", ja:"Game of the Year（年間最優秀）", ko:"올해의 게임", zh:"年度最佳游戏", tw:"年度最佳遊戲",
   noms:[
-   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", sub:"IO Interactive", img:IMG.firstlight},
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy / Annapurna", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"direction", en:"Best Game Direction", ja:"Best Game Direction（演出・企画）", ko:"최고의 게임 디렉션", zh:"最佳游戏导演",
+   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", tw:"007 初露鋒芒", sub:"IO Interactive", img:IMG.firstlight},
+   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", tw:"控制：共鳴", sub:"Remedy / Annapurna", img:IMG.control},
+   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", tw:"俠盜獵車手VI", sub:"Rockstar Games", img:IMG.gtavi},
+   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", tw:"影之刃零", sub:"S-GAME", img:IMG.phantom},
+   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", tw:"惡靈古堡：安魂曲", sub:"Capcom", img:IMG.requiem},
+   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", tw:"薩爾達傳說：時之笛", sub:"Nintendo", img:IMG.zelda}]},
+ {key:"direction", en:"Best Game Direction", ja:"Best Game Direction（演出・企画）", ko:"최고의 게임 디렉션", zh:"最佳游戏导演", tw:"最佳遊戲導演",
   noms:[
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"Pragmata", ja:"プラグマタ", zh:"虚实万象", sub:"Capcom", img:IMG.pragmata},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem}]},
- {key:"narrative", en:"Best Narrative", ja:"Best Narrative（物語）", ko:"최고의 내러티브", zh:"最佳叙事",
+   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", tw:"控制：共鳴", sub:"Remedy", img:IMG.control},
+   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", tw:"俠盜獵車手VI", sub:"Rockstar Games", img:IMG.gtavi},
+   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", tw:"影之刃零", sub:"S-GAME", img:IMG.phantom},
+   {en:"Pragmata", ja:"プラグマタ", zh:"虚实万象", tw:"虛實萬象", sub:"Capcom", img:IMG.pragmata},
+   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", tw:"惡靈古堡：安魂曲", sub:"Capcom", img:IMG.requiem}]},
+ {key:"narrative", en:"Best Narrative", ja:"Best Narrative（物語）", ko:"최고의 내러티브", zh:"最佳叙事", tw:"最佳敘事",
   noms:[
-   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", sub:"IO Interactive", img:IMG.firstlight},
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem},
-   {en:"The Blood of Dawnwalker", ja:"The Blood of Dawnwalker", zh:"黎明行者之血", sub:"Rebel Wolves", img:IMG.dawnwalker}]},
- {key:"art", en:"Best Art Direction", ja:"Best Art Direction（美術）", ko:"최고의 아트 디렉션", zh:"最佳艺术指导",
+   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", tw:"007 初露鋒芒", sub:"IO Interactive", img:IMG.firstlight},
+   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", tw:"控制：共鳴", sub:"Remedy", img:IMG.control},
+   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", tw:"俠盜獵車手VI", sub:"Rockstar Games", img:IMG.gtavi},
+   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", tw:"惡靈古堡：安魂曲", sub:"Capcom", img:IMG.requiem},
+   {en:"The Blood of Dawnwalker", ja:"The Blood of Dawnwalker", zh:"黎明行者之血", tw:"黎明行者之血", sub:"Rebel Wolves", img:IMG.dawnwalker}]},
+ {key:"art", en:"Best Art Direction", ja:"Best Art Direction（美術）", ko:"최고의 아트 디렉션", zh:"最佳艺术指导", tw:"最佳藝術指導",
   noms:[
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Mouse: P.I. for Hire", ja:"Mouse: P.I. for Hire", zh:"老鼠侦探", sub:"Fumi Games", img:IMG.mouse},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"music", en:"Best Score and Music", ja:"Best Score and Music（音楽）", ko:"최고의 스코어 & 음악", zh:"最佳配乐与音乐",
+   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", tw:"控制：共鳴", sub:"Remedy", img:IMG.control},
+   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", tw:"俠盜獵車手VI", sub:"Rockstar Games", img:IMG.gtavi},
+   {en:"Mouse: P.I. for Hire", ja:"Mouse: P.I. for Hire", zh:"老鼠侦探", tw:"鼠鼠偵探", sub:"Fumi Games", img:IMG.mouse},
+   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", tw:"影之刃零", sub:"S-GAME", img:IMG.phantom},
+   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", tw:"薩爾達傳說：時之笛", sub:"Nintendo", img:IMG.zelda}]},
+ {key:"music", en:"Best Score and Music", ja:"Best Score and Music（音楽）", ko:"최고의 스코어 & 음악", zh:"最佳配乐与音乐", tw:"最佳配樂與音樂",
   noms:[
-   {en:"Ace Combat 8: Wings of Theve", ja:"エースコンバット8", zh:"皇牌空战8", sub:"Bandai Namco", img:IMG.acecombat},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Mixtape", ja:"Mixtape", zh:"Mixtape", sub:"Beethoven & Dinosaur", img:IMG.mixtape},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"anticipated", en:"Most Anticipated Game", ja:"Most Anticipated Game（最も期待する作品）", ko:"가장 기대되는 게임", zh:"最受期待游戏",
+   {en:"Ace Combat 8: Wings of Theve", ja:"エースコンバット8", zh:"皇牌空战8", tw:"空戰奇兵8：希孚之翼", sub:"Bandai Namco", img:IMG.acecombat},
+   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", tw:"俠盜獵車手VI", sub:"Rockstar Games", img:IMG.gtavi},
+   {en:"Mixtape", ja:"Mixtape", zh:"Mixtape", tw:"Mixtape 混音帶", sub:"Beethoven & Dinosaur", img:IMG.mixtape},
+   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", tw:"影之刃零", sub:"S-GAME", img:IMG.phantom},
+   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", tw:"薩爾達傳說：時之笛", sub:"Nintendo", img:IMG.zelda}]},
+ {key:"anticipated", en:"Most Anticipated Game", ja:"Most Anticipated Game（最も期待する作品）", ko:"가장 기대되는 게임", zh:"最受期待游戏", tw:"最受期待遊戲",
   noms:[
-   {en:"Fable", ja:"Fable", zh:"神鬼寓言", sub:"Playground Games", img:IMG.fable},
-   {en:"Final Fantasy VII Revelation", ja:"ファイナルファンタジーVII レベレーション", zh:"最终幻想VII：启示", sub:"Square Enix", img:IMG.ff7},
-   {en:"God of War Laufey", ja:"God of War Laufey", zh:"战神：劳菲", sub:"Santa Monica Studio", img:IMG.laufey},
-   {en:"Resident Evil Veronica", ja:"バイオハザード ベロニカ", zh:"生化危机：代号维罗妮卡", sub:"Capcom", img:IMG.veronica},
-   {en:"The Witcher 4", ja:"ウィッチャー4", zh:"巫师4", sub:"CD PROJEKT RED", img:IMG.witcher}]}
+   {en:"Fable", ja:"Fable", zh:"神鬼寓言", tw:"神鬼寓言", sub:"Playground Games", img:IMG.fable},
+   {en:"Final Fantasy VII Revelation", ja:"ファイナルファンタジーVII レベレーション", zh:"最终幻想VII：启示", tw:"最終幻想VII：啟示", sub:"Square Enix", img:IMG.ff7},
+   {en:"God of War Laufey", ja:"God of War Laufey", zh:"战神：劳菲", tw:"戰神：勞菲", sub:"Santa Monica Studio", img:IMG.laufey},
+   {en:"Resident Evil Veronica", ja:"バイオハザード ベロニカ", zh:"生化危机：代号维罗妮卡", tw:"惡靈古堡：維羅妮卡", sub:"Capcom", img:IMG.veronica},
+   {en:"The Witcher 4", ja:"ウィッチャー4", zh:"巫师4", tw:"獵魔士4", sub:"CD PROJEKT RED", img:IMG.witcher}]}
 ];
 const I18N = {
  en:{title:"MY TGA 2026 PICKS", host:"<b>Your host: Kumama 🧸</b><br>Six categories, six big calls. Make your picks — the world is watching!", sub:"Pick the winners of The Game Awards 2026 in 6 categories.<br>Your prediction card is made to share with the world.",
@@ -224,18 +224,28 @@ const I18N = {
      until:"距离开幕", showLocal:"开始", days:"天", hours:"小时", mins:"分", secs:"秒",
      cardBy:" 的预测", cardTitle:"我的 TGA 2026 PICKS",
      tweet:"我的 The Game Awards 2026 预测卡做好了🏆\nGOTY 预测：{goty}\n你的预测呢？👇\n#TheGameAwards #TGA2026",
-     foot:"Kiki and Kumama AI/GAME LAB 制作的非官方粉丝预测游戏。<br>与 The Game Awards 官方无关。游戏图片：各发行商。"}
+     foot:"Kiki and Kumama AI/GAME LAB 制作的非官方粉丝预测游戏。<br>与 The Game Awards 官方无关。游戏图片：各发行商。"},
+ tw:{title:"我的TGA 2026 PICKS", host:"<b>主持人：庫瑪瑪 🧸</b><br>六大獎項，由你來預測。讓全世界看看你的眼光！", sub:"來預測 The Game Awards 2026 六大獎項的贏家吧。<br>製作你的預測卡，分享給全世界。",
+     hint:"點選一個候選", back:"← 返回", namePh:"你的名字（可選，會顯示在卡片上）",
+     share:"𝕏 發布我的預測", dl:"保存卡片圖片", again:"重新開始", shareBtn:"📣 分享給朋友", copy:"🔗 複製卡片連結", copied:"已複製！",
+     shared:"有人和你分享了這張預測卡。你的預測呢？", kumamaNote:"🐻 這是庫瑪瑪的預測卡。你能贏嗎？",
+     playMine:"製作我的預測", challenge:"🐻 看看庫瑪瑪的預測 — 你能贏嗎？",
+     until:"距離開幕", showLocal:"開始", days:"天", hours:"小時", mins:"分", secs:"秒",
+     cardBy:" 的預測", cardTitle:"我的 TGA 2026 PICKS",
+     tweet:"我的 The Game Awards 2026 預測卡做好了🏆\nGOTY 預測：{goty}\n你的預測呢？👇\n#TheGameAwards #TGA2026",
+     foot:"Kiki and Kumama AI/GAME LAB 製作的非官方粉絲預測遊戲。<br>與 The Game Awards 官方無關。遊戲圖片：各發行商。"}
 };
 const KUMAMA_PICKS = "221314";
-let lang = (navigator.language||"en").slice(0,2);
+const rawLang = (navigator.language||"en");
+let lang = (/^zh-(TW|HK|MO)/i.test(rawLang) || /zh-Hant/i.test(rawLang)) ? "tw" : rawLang.slice(0,2);
 if(!I18N[lang]) lang = "en";
 let picks = [], step = 0;
 const $ = id => document.getElementById(id);
 const SHOW = new Date("2026-12-11T09:30:00+09:00");
 
 function t(){ return I18N[lang]; }
-function catName(c){ return lang==="ja"?c.ja:(lang==="ko"?c.ko:(lang==="zh"?c.zh:c.en)); }
-function nomName(n){ return lang==="ja"&&n.ja?n.ja:(lang==="zh"&&n.zh?n.zh:n.en); }
+function catName(c){ return lang==="ja"?c.ja:(lang==="ko"?c.ko:(lang==="zh"?c.zh:(lang==="tw"?(c.tw||c.zh):c.en))); }
+function nomName(n){ return lang==="ja"&&n.ja?n.ja:(lang==="zh"&&n.zh?n.zh:(lang==="tw"?(n.tw||n.zh):n.en)); }
 
 function applyLang(){
   document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
