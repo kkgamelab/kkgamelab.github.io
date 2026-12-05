@@ -327,17 +327,17 @@ async function drawCard(cv, name){
   x.fillText("🏆 " + t().cardTitle, 600, 92);
   x.fillStyle = "#f5f2fa"; x.font = "600 25px 'Segoe UI',sans-serif";
   x.fillText(name ? name + t().cardBy : "Kiki and Kumama AI/GAME LAB", 600, 132);
-  // 6 image panels in a 3x2 grid; category name as a framed band on top of each panel; no game titles
+  // 6 panels in a 3x2 grid; category band sits OUTSIDE (above) the image so it never covers faces; no game titles
   const gx=56, gy=156, gap=16, pw=(1200-gx*2-gap*2)/3, ph=196;
   for(let i=0;i<CATS.length;i++){
     const c = CATS[i], n = c.noms[picks[i]];
     const px = gx + (i%3)*(pw+gap), py = gy + Math.floor(i/3)*(ph+gap);
     const im = await imgCache["nom:"+n.en];
     x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 10); x.clip();
-    if(im) drawCover(x, im, px, py, pw, ph);
-    else { x.fillStyle = "#241a40"; x.fillRect(px, py, pw, ph); }
-    x.fillStyle = "rgba(8,5,16,.80)"; x.fillRect(px, py, pw, 42);
-    x.fillStyle = "#f5c542"; x.fillRect(px, py+42, pw, 2);
+    x.fillStyle = "#171126"; x.fillRect(px, py, pw, 42);
+    x.fillStyle = "#f5c542"; x.fillRect(px, py+40, pw, 2);
+    if(im) drawCover(x, im, px, py+42, pw, ph-42);
+    else { x.fillStyle = "#241a40"; x.fillRect(px, py+42, pw, ph-42); }
     x.restore();
     x.strokeStyle = "rgba(245,197,66,.85)"; x.lineWidth = 2.5; x.beginPath(); x.roundRect(px, py, pw, ph, 10); x.stroke();
     let fs = 21; x.fillStyle = "#ffdf7e"; x.textAlign = "center";
@@ -381,9 +381,18 @@ function updateShare(){
 $("nameInput").addEventListener("input", ()=>{ drawResult(); });
 $("dlBtn").onclick = ()=>{ const a=document.createElement("a"); a.download="tga2026-picks.png"; a.href=$("card").toDataURL("image/png"); a.click(); };
 $("shareBtn").onclick = async ()=>{
-  const data = {title: document.title, text: tweetText(), url: shareURL()};
-  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
-  else { try{ await navigator.clipboard.writeText(data.text + "\n" + data.url); $("shareBtn").textContent = t().copied; setTimeout(()=>$("shareBtn").textContent=t().shareBtn,1800); }catch(e){} }
+  const url = shareURL(); const text = tweetText();
+  try{
+    const blob = await new Promise(r=>$("card").toBlob(r,"image/png"));
+    if(blob){
+      const file = new File([blob], "my-tga-2026-picks.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], text: text + "\n" + url}); return;
+      }
+    }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  if(navigator.share){ try{ await navigator.share({title: document.title, text: text, url: url}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text + "\n" + url); $("shareBtn").textContent = t().copied; setTimeout(()=>$("shareBtn").textContent=t().shareBtn,1800); }catch(e){}
 };
 $("copyBtn").onclick = async ()=>{
   try{ await navigator.clipboard.writeText(shareURL()); $("copyBtn").textContent = t().copied; setTimeout(()=>$("copyBtn").textContent=t().copy,1800); }catch(e){}
