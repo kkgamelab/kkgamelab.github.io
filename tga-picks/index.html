@@ -395,7 +395,17 @@ $("shareBtn").onclick = async ()=>{
   try{ await navigator.clipboard.writeText(text + "\n" + url); $("shareBtn").textContent = t().copied; setTimeout(()=>$("shareBtn").textContent=t().shareBtn,1800); }catch(e){}
 };
 $("copyBtn").onclick = async ()=>{
-  try{ await navigator.clipboard.writeText(shareURL()); $("copyBtn").textContent = t().copied; setTimeout(()=>$("copyBtn").textContent=t().copy,1800); }catch(e){}
+  const url = shareURL();
+  const done = ()=>{ $("copyBtn").textContent = t().copied; setTimeout(()=>$("copyBtn").textContent=t().copy,1800); };
+  try{ await navigator.clipboard.writeText(url); done(); return; }catch(e){}
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand("copy"); ta.remove();
+    if(ok){ done(); return; }
+  }catch(e){}
+  window.prompt(t().copy, url);
 };
 $("againBtn").onclick = ()=>{ picks=[]; step=0; $("nameInput").value=""; $("resultBox").classList.add("hidden"); $("gameBox").classList.remove("hidden"); renderStep(); };
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; applyLang(); });
