@@ -4,344 +4,414 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MY TGA 2026 PICKS — Who takes GOTY?</title>
-<meta name="description" content="Pick your winners for The Game Awards 2026 in 6 categories and share your prediction card with the world.">
-<meta property="og:title" content="MY TGA 2026 PICKS — Who takes GOTY?">
-<meta property="og:description" content="Pick your winners in 6 categories and share your prediction card. Who takes GOTY?">
+<meta name="description" content="Pick your winners of The Game Awards 2026 in 6 categories and share your prediction card with the world.">
+<meta property="og:title" content="MY TGA 2026 PICKS">
+<meta property="og:description" content="Pick the winners in 6 categories and share your prediction card!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kkgamelab.github.io/tga-picks/">
 <meta property="og:image" content="https://kkgamelab.github.io/tga-picks/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MY TGA 2026 PICKS — Who takes GOTY?">
-<meta name="twitter:description" content="Pick your winners in 6 categories and share your prediction card.">
-<meta name="twitter:image" content="https://kkgamelab.github.io/tga-picks/og.png">
 <style>
-  :root{--bg:#0a0812;--card:#171126;--card2:#211839;--gold:#f5c542;--gold2:#ffdf7e;--red:#c8102e;--red2:#8f0a20;--text:#f5f2fa;--muted:#a79cc4;--line:#3a2d5e}
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{touch-action:manipulation}
-  body{background:
-    radial-gradient(500px 260px at 8% -40px,rgba(245,197,66,.28),transparent 70%),
-    radial-gradient(500px 260px at 92% -40px,rgba(245,197,66,.28),transparent 70%),
-    radial-gradient(900px 480px at 50% -120px,#2c1e55 0%,transparent 60%),
-    linear-gradient(180deg,#0a0812 0%,#0a0812 78%,#3d0713 92%,#5c0a1c 100%);
-    color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Malgun Gothic","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 14px 56px}
-  .wrap{max-width:680px;margin:0 auto;position:relative}
-  header{text-align:center;padding:16px 0 6px}
-  .stage{display:inline-block;padding:14px 26px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(200,16,46,.20),rgba(200,16,46,0) 75%);border:1px solid rgba(245,197,66,.35)}
-  .trophy{font-size:46px;filter:drop-shadow(0 4px 14px rgba(245,197,66,.55))}
-  h1{font-size:31px;letter-spacing:.03em;line-height:1.25;font-weight:900;background:linear-gradient(100deg,#b8860b 0%,var(--gold) 25%,#fff3c4 50%,var(--gold) 75%,#b8860b 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
-  @keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .laurel{color:var(--gold);font-size:15px;letter-spacing:.55em;margin-top:2px}
-  .sub{color:var(--muted);margin-top:10px;font-size:14px;line-height:1.6}
-  .countdown{margin:14px auto 0;display:inline-block;background:rgba(23,17,38,.9);border:1px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--gold2);box-shadow:0 0 18px rgba(245,197,66,.25)}
-  .langs{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
-  .langs button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
-  .langs button.on{color:#141414;background:var(--gold);border-color:var(--gold);font-weight:700}
-  .dots{display:flex;gap:7px;justify-content:center;margin:18px 0 14px}
-  .dot{width:11px;height:11px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}
-  .dot.done{background:var(--gold);border-color:var(--gold)}
-  .dot.now{box-shadow:0 0 0 3px rgba(245,197,66,.35)}
-  .cat{background:linear-gradient(180deg,var(--card),#120c22);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:20px 16px 16px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-  .cat h2{font-size:19px;margin-bottom:4px}
-  .cat .hint{color:var(--muted);font-size:13px;margin-bottom:14px}
-  .nom{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:16px;cursor:pointer;transition:.15s;min-height:74px}
-  .nom:hover{border-color:var(--gold);transform:translateY(-1px)}
-  .nom img{width:104px;height:58px;object-fit:cover;border-radius:8px;flex:none;background:#0d0a18;border:1px solid var(--line)}
-  .nom .nm{line-height:1.35}
-  .nom small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-  .nav{display:flex;justify-content:space-between;margin-top:10px}
-  .ghost{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:8px 4px}
-  input.name{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:16px;margin-bottom:12px}
-  canvas#card,canvas#sharedCanvas{width:100%;border-radius:14px;border:1px solid var(--gold);display:block;box-shadow:0 0 26px rgba(245,197,66,.22)}
-  .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-  .btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;border:none}
-  .btn.x{background:#000;color:#fff;border:1px solid #333}
-  .btn.dl{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414}
-  .btn.share{background:var(--red);color:#fff}
-  .btn.again{background:var(--card2);color:var(--text);border:1px solid var(--line)}
-  .btn.ghost2{background:none;color:var(--gold2);border:1px solid var(--line)}
-  .shared-note{text-align:center;color:var(--gold2);font-size:14px;margin-bottom:12px}
-  .challenge{display:block;text-align:center;margin-top:18px;color:var(--gold2);text-decoration:none;font-size:14px;border:1px dashed var(--gold);border-radius:12px;padding:12px;background:rgba(245,197,66,.06)}
-  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px;line-height:1.7}
-  .hidden{display:none}
-  .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
+  :root{
+    --bg:#0d0918; --panel:#171126; --panel2:#1f1738; --line:#352a55;
+    --text:#f2f3f8; --muted:#a79cc4; --gold:#f5c542; --gold2:#ffdf7e; --red:#c8102e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    background:
+      radial-gradient(700px 420px at 50% -120px, rgba(200,16,46,.34), transparent 65%),
+      radial-gradient(900px 500px at 50% -200px, rgba(245,197,66,.14), transparent 60%),
+      linear-gradient(180deg,#150b26 0%, var(--bg) 340px);
+    color:var(--text); min-height:100vh; padding:22px 16px 56px;
+  }
+  body::before, body::after{
+    content:""; position:fixed; top:0; bottom:0; width:26px; z-index:0; pointer-events:none;
+    background:repeating-linear-gradient(180deg,#7d0a20 0 46px,#a3122c 46px 92px);
+    box-shadow:inset -6px 0 12px rgba(0,0,0,.5); opacity:.85;
+  }
+  body::before{left:0} body::after{right:0; transform:scaleX(-1)}
+  .wrap{max-width:640px;margin:0 auto;position:relative;z-index:1}
+  header{text-align:center;margin-bottom:10px}
+  .hero{width:100%;border-radius:18px;border:2px solid var(--gold);box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 30px rgba(245,197,66,.20);image-rendering:pixelated;display:block}
+  .stage{display:inline-block;padding:10px 26px 8px}
+  .trophy{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(245,197,66,.55))}
+  .hostrow{display:flex;align-items:center;gap:12px;max-width:520px;margin:14px auto 0;background:rgba(23,17,38,.88);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:left}
+  .hostrow img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);flex:none;image-rendering:pixelated}
+  .hostrow p{font-size:13.5px;color:var(--text);line-height:1.55}
+  .hostrow p b{color:var(--gold2)}
+  h1{
+    font-size:clamp(28px,7.4vw,44px); font-weight:900; letter-spacing:.5px; line-height:1.15;
+    background:linear-gradient(100deg,#8a6414 0%,var(--gold) 25%,#fff3c4 50%,var(--gold) 75%,#8a6414 100%);
+    background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 4.5s linear infinite; filter:drop-shadow(0 2px 10px rgba(245,197,66,.30));
+  }
+  @keyframes shine{to{background-position:-220% 0}}
+  .laurel{color:var(--gold);font-size:15px;letter-spacing:8px;margin-top:2px;opacity:.9}
+  .sub{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.7}
+  .cd{margin-top:14px;font-size:15px;color:var(--gold2);font-weight:700}
+  .cd span{font-variant-numeric:tabular-nums}
+  .langs{display:flex;gap:8px;justify-content:center;margin:16px 0 20px;flex-wrap:wrap}
+  .langs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;cursor:pointer}
+  .langs button.on{color:#1a1206;background:var(--gold);border-color:var(--gold);font-weight:800}
+  .cat{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(245,197,66,.38); border-radius:16px;
+    padding:16px 14px 12px; margin-bottom:16px;
+    box-shadow:0 8px 26px rgba(0,0,0,.38), inset 0 1px 0 rgba(245,197,66,.15);
+  }
+  .cat h2{font-size:17px;margin-bottom:3px}
+  .cat h2 .en{color:var(--gold);font-size:12.5px;font-weight:600;margin-left:8px;letter-spacing:.4px}
+  .cat .by{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:#120c22;color:var(--text);border:1.5px solid var(--line);border-radius:12px;
+    padding:8px 12px 8px 8px;cursor:pointer;font-size:15.5px;transition:border-color .15s, background .15s;
+  }
+  .opt img{width:104px;height:58px;object-fit:cover;border-radius:8px;flex:none;background:#241a40}
+  .opt .tt{line-height:1.35}
+  .opt .tt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--gold);background:#2a1f14;box-shadow:0 0 0 1px var(--gold), 0 0 18px rgba(245,197,66,.28)}
+  .bar{position:sticky;bottom:12px;margin-top:20px}
+  .go{
+    width:100%;padding:16px;font-size:17.5px;font-weight:900;border:none;border-radius:14px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;
+    box-shadow:0 10px 26px rgba(245,197,66,.35);letter-spacing:.4px;
+  }
+  .go:disabled{background:#3a3350;color:#8d84ab;box-shadow:none;cursor:not-allowed}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
+  #result{display:none;text-align:center}
+  #result h2{font-size:21px;margin:8px 0 4px;color:var(--gold2)}
+  canvas{width:100%;max-width:600px;height:auto;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.55)}
+  .namein{margin:14px auto 4px;max-width:420px}
+  .namein input{
+    width:100%;padding:12px 14px;font-size:16px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--panel);color:var(--text);text-align:center;
+  }
+  .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+  .row a,.row button{
+    display:inline-block;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;
+    text-decoration:none;border:none;
+  }
+  .x{background:#000;color:#fff;border:1px solid #333}
+  .dl{background:var(--gold);color:#241a02}
+  .sh{background:#2f9e44;color:#fff}
+  .cp{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  .challenge{margin-top:16px;font-size:14.5px}
+  .challenge a{color:var(--gold2);font-weight:800}
+  .again{margin-top:14px;background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;text-decoration:underline}
+  .shared-note{display:none;margin:0 auto 16px;max-width:520px;background:#2a1f14;border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.6}
+  footer{margin-top:38px;text-align:center;color:#6f6591;font-size:12px;line-height:1.7}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <img class="hero" src="assets/hero-stage.png" alt="The Game Awards stage">
     <div class="stage">
-      <div class="trophy">🏆</div>
+      <img class="trophy" src="assets/trophy.png" alt="">
       <h1 id="mainTitle">MY TGA 2026 PICKS</h1>
       <div class="laurel">🌿 ✦ 🌿</div>
     </div>
     <p class="sub" id="subtitle"></p>
-    <div class="countdown" id="countdown"></div>
-    <div class="langs">
-      <button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="ko">한국어</button><button data-lang="zh">中文</button>
+    <div class="hostrow">
+      <img src="assets/kumama-host.png" alt="Kumama">
+      <p id="hostLine"></p>
     </div>
+    <div class="cd" id="countdown"></div>
   </header>
-
-  <div id="sharedBox" class="hidden">
-    <p class="shared-note" id="sharedNote"></p>
-    <canvas id="sharedCanvas" width="1200" height="630"></canvas>
-    <div class="btns">
-      <button class="btn dl" id="playMine"></button>
-    </div>
+  <div class="langs" id="langs">
+    <button data-lang="en">EN</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+    <button data-lang="zh">中文</button>
   </div>
 
-  <div id="gameBox">
-    <div class="dots" id="dots"></div>
-    <div class="cat" id="catBox"></div>
-    <div class="nav"><button class="ghost" id="backBtn"></button><span></span></div>
+  <div class="shared-note" id="sharedNote"></div>
+  <main id="cats"></main>
+
+  <div class="bar" id="bar">
+    <button class="go" id="makeBtn" disabled></button>
+    <div class="hint" id="leftHint"></div>
   </div>
 
-  <div id="resultBox" class="hidden">
-    <input class="name" id="nameInput" maxlength="24">
+  <section id="result">
+    <h2 id="cardDone"></h2>
+    <div class="namein"><input id="nameIn" maxlength="24"></div>
     <canvas id="card" width="1200" height="630"></canvas>
-    <div class="btns">
-      <button class="btn share" id="shareBtn"></button>
-      <a class="btn x" id="shareX" target="_blank" rel="noopener"></a>
-      <button class="btn dl" id="dlBtn"></button>
-      <button class="btn ghost2" id="copyBtn"></button>
-      <button class="btn again" id="againBtn"></button>
+    <div class="row">
+      <a class="x" id="postX" target="_blank" rel="noopener"></a>
+      <button class="sh" id="shareBtn"></button>
+      <a class="dl" id="dlBtn" download="my-tga-2026-picks.png"></a>
+      <button class="cp" id="copyBtn"></button>
     </div>
-    <a class="challenge" id="challengeLink" href="?p=221314"></a>
-  </div>
+    <div class="challenge" id="challenge"></div>
+    <button class="again" id="againBtn"></button>
+  </section>
 
-  <footer id="footer"></footer>
+  <footer id="foot"></footer>
 </div>
 
 <script>
-const IMG = {
- firstlight:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg",
- control:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1e0c76e4253d347bb1304c3f213570251d924edf/header.jpg",
- gtavi:"https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/4a35c9a8490c69fe89af0f52d4ac0249b230b4fdb12e8469.jpg",
- phantom:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg",
- requiem:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg",
- zelda:"https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_2.0/Marketing2/DNDPqUcrg1784158469aaH8EIiMcjzbYSlnG0ncVJW3rSzR35s0l1pKOdPLJAm2y/section_overview/game-keyart-small.jpg",
- pragmata:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg",
- dawnwalker:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/a7062f3b59d491c2678e3fd7ce2672858e480641/header.jpg",
- mouse:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2416450/header.jpg",
- acecombat:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg",
- mixtape:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582320/header.jpg",
- fable:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/header.jpg",
- ff7:"https://upload.wikimedia.org/wikipedia/en/4/47/Final_Fantasy_VII_Revelation_cover_art.png",
- laufey:"https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/7454842dd52463181d493ffe0c029c3e6f54c233606d0119.jpg",
- veronica:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824610/28045d733a3ada082858b5b1a5149e33ee40f378/header.jpg",
- witcher:"https://upload.wikimedia.org/wikipedia/en/4/4c/The_Witcher_IV_logo.png"
-};
+const EVENT = new Date("2026-12-11T09:30:00+09:00");
+const KUMAMA_PICKS = "221314";
 const CATS = [
- {key:"goty", en:"Game of the Year", ja:"Game of the Year（年間最優秀）", ko:"올해의 게임", zh:"年度最佳游戏",
-  noms:[
-   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", sub:"IO Interactive", img:IMG.firstlight},
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy / Annapurna", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"direction", en:"Best Game Direction", ja:"Best Game Direction（演出・企画）", ko:"최고의 게임 디렉션", zh:"最佳游戏导演",
-  noms:[
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"Pragmata", ja:"プラグマタ", zh:"虚实万象", sub:"Capcom", img:IMG.pragmata},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem}]},
- {key:"narrative", en:"Best Narrative", ja:"Best Narrative（物語）", ko:"최고의 내러티브", zh:"最佳叙事",
-  noms:[
-   {en:"007 First Light", ja:"007 ファーストライト", zh:"007 初露锋芒", sub:"IO Interactive", img:IMG.firstlight},
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Resident Evil Requiem", ja:"バイオハザード レクイエム", zh:"生化危机：安魂曲", sub:"Capcom", img:IMG.requiem},
-   {en:"The Blood of Dawnwalker", ja:"The Blood of Dawnwalker", zh:"黎明行者之血", sub:"Rebel Wolves", img:IMG.dawnwalker}]},
- {key:"art", en:"Best Art Direction", ja:"Best Art Direction（美術）", ko:"최고의 아트 디렉션", zh:"最佳艺术指导",
-  noms:[
-   {en:"Control Resonant", ja:"コントロール レゾナント", zh:"控制：共鸣", sub:"Remedy", img:IMG.control},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Mouse: P.I. for Hire", ja:"Mouse: P.I. for Hire", zh:"老鼠侦探", sub:"Fumi Games", img:IMG.mouse},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"music", en:"Best Score and Music", ja:"Best Score and Music（音楽）", ko:"최고의 스코어 & 음악", zh:"最佳配乐与音乐",
-  noms:[
-   {en:"Ace Combat 8: Wings of Theve", ja:"エースコンバット8", zh:"皇牌空战8", sub:"Bandai Namco", img:IMG.acecombat},
-   {en:"Grand Theft Auto VI", ja:"グランド・セフト・オートVI", zh:"侠盗猎车手VI", sub:"Rockstar Games", img:IMG.gtavi},
-   {en:"Mixtape", ja:"Mixtape", zh:"Mixtape", sub:"Beethoven & Dinosaur", img:IMG.mixtape},
-   {en:"Phantom Blade Zero", ja:"Phantom Blade Zero", zh:"影之刃零", sub:"S-GAME", img:IMG.phantom},
-   {en:"The Legend of Zelda: Ocarina of Time", ja:"ゼルダの伝説 時のオカリナ", zh:"塞尔达传说：时之笛", sub:"Nintendo", img:IMG.zelda}]},
- {key:"anticipated", en:"Most Anticipated Game", ja:"Most Anticipated Game（最も期待する作品）", ko:"가장 기대되는 게임", zh:"最受期待游戏",
-  noms:[
-   {en:"Fable", ja:"Fable", zh:"神鬼寓言", sub:"Playground Games", img:IMG.fable},
-   {en:"Final Fantasy VII Revelation", ja:"ファイナルファンタジーVII レベレーション", zh:"最终幻想VII：启示", sub:"Square Enix", img:IMG.ff7},
-   {en:"God of War Laufey", ja:"God of War Laufey", zh:"战神：劳菲", sub:"Santa Monica Studio", img:IMG.laufey},
-   {en:"Resident Evil Veronica", ja:"バイオハザード ベロニカ", zh:"生化危机：代号维罗妮卡", sub:"Capcom", img:IMG.veronica},
-   {en:"The Witcher 4", ja:"ウィッチャー4", zh:"巫师4", sub:"CD PROJEKT RED", img:IMG.witcher}]}
+ {en:"Game of the Year", ja:"ゲーム・オブ・ザ・イヤー", ko:"올해의 게임", zh:"年度游戏", noms:[
+  {en:"007 First Light", st:"IO Interactive", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/0f7ef43622ecb7fca7ff2cf410d0c99ecb5b37e3/header.jpg", ja:"007 ファーストライト", ko:"007 퍼스트 라이트", zh:"007 初露锋芒"},
+  {en:"Control Resonant", st:"Remedy / Annapurna", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/7eafad54bd7a9b2afa9ff1f9f3e34d0e4cf1a7d8/header.jpg", ja:"コントロール レゾナント", ko:"컨트롤 레조넌트", zh:"控制：共振"},
+  {en:"Grand Theft Auto VI", st:"Rockstar Games", img:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1210/dfc1e95389294e45ec95d8e5a14e0dc2fdf66e9b.png", ja:"グランド・セフト・オートVI", ko:"그랜드 테프트 오토 VI", zh:"侠盗猎车手VI"},
+  {en:"Phantom Blade Zero", st:"S-GAME", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/4113bcadbb9c5f5aea6c0ebfd6f5bb1cd2d4f45d/header.jpg", ja:"ファントム ブレード ゼロ", ko:"팬텀 블레이드 제로", zh:"影之刃零"},
+  {en:"Resident Evil Requiem", st:"Capcom", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/4f3eddfa58dd8e0a54e2f53cbccbe9eab6d9e48f/header.jpg", ja:"バイオハザード レクイエム", ko:"바이오하자드 레퀴엠", zh:"生化危机：安魂曲"},
+  {en:"The Legend of Zelda: Ocarina of Time", st:"Nintendo", img:"https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_1.5/c_scale,w_700/ncom/software/switch-2/70010000114087/desc/1e5ee8ff0b98a49dfce5da3f2a1aecf5b1da7b1ed2bac8a2c5eb8b0b5e3f0ce", ja:"ゼルダの伝説 時のオカリナ", ko:"젤다의 전설 시간의 오카리나", zh:"塞尔达传说：时之笛"}
+ ]},
+ {en:"Best Game Direction", ja:"ベストゲームディレクション", ko:"베스트 게임 디렉션", zh:"最佳游戏指导", noms:[
+  {en:"Control Resonant", st:"Remedy / Annapurna", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/7eafad54bd7a9b2afa9ff1f9f3e34d0e4cf1a7d8/header.jpg", ja:"コントロール レゾナント", ko:"컨트롤 레조넌트", zh:"控制：共振"},
+  {en:"Grand Theft Auto VI", st:"Rockstar Games", img:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1210/dfc1e95389294e45ec95d8e5a14e0dc2fdf66e9b.png", ja:"グランド・セフト・オートVI", ko:"그랜드 테프트 오토 VI", zh:"侠盗猎车手VI"},
+  {en:"Phantom Blade Zero", st:"S-GAME", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/4113bcadbb9c5f5aea6c0ebfd6f5bb1cd2d4f45d/header.jpg", ja:"ファントム ブレード ゼロ", ko:"팬텀 블레이드 제로", zh:"影之刃零"},
+  {en:"Pragmata", st:"Capcom", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/dcb9e0a02c6b7d1c1e35dcb9a5c40fba0da6ff1d/header.jpg", ja:"プラグマタ", ko:"프래그마타", zh:"虚实万象"},
+  {en:"Resident Evil Requiem", st:"Capcom", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/4f3eddfa58dd8e0a54e2f53cbccbe9eab6d9e48f/header.jpg", ja:"バイオハザード レクイエム", ko:"바이오하자드 레퀴엠", zh:"生化危机：安魂曲"}
+ ]},
+ {en:"Best Narrative", ja:"ベストナラティブ", ko:"베스트 내러티브", zh:"最佳叙事", noms:[
+  {en:"007 First Light", st:"IO Interactive", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/0f7ef43622ecb7fca7ff2cf410d0c99ecb5b37e3/header.jpg", ja:"007 ファーストライト", ko:"007 퍼스트 라이트", zh:"007 初露锋芒"},
+  {en:"Control Resonant", st:"Remedy / Annapurna", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/7eafad54bd7a9b2afa9ff1f9f3e34d0e4cf1a7d8/header.jpg", ja:"コントロール レゾナント", ko:"컨트롤 레조넌트", zh:"控制：共振"},
+  {en:"Grand Theft Auto VI", st:"Rockstar Games", img:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1210/dfc1e95389294e45ec95d8e5a14e0dc2fdf66e9b.png", ja:"グランド・セフト・オートVI", ko:"그랜드 테프트 오토 VI", zh:"侠盗猎车手VI"},
+  {en:"Resident Evil Requiem", st:"Capcom", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/4f3eddfa58dd8e0a54e2f53cbccbe9eab6d9e48f/header.jpg", ja:"バイオハザード レクイエム", ko:"바이오하자드 레퀴엠", zh:"生化危机：安魂曲"},
+  {en:"The Blood of Dawnwalker", st:"Rebel Wolves", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/775eb0d9b51f2fdaaea38c0cdd7cb2fdaaea38c0cdd7cb2fdaaea38c0cdd7cb2fdaaea3/header.jpg", ja:"ザ・ブラッド・オブ・ドーンウォーカー", ko:"더 블러드 오브 던워커", zh:"黎明行者之血"}
+ ]},
+ {en:"Best Art Direction", ja:"ベストアートディレクション", ko:"베스트 아트 디렉션", zh:"最佳艺术指导", noms:[
+  {en:"Control Resonant", st:"Remedy / Annapurna", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/7eafad54bd7a9b2afa9ff1f9f3e34d0e4cf1a7d8/header.jpg", ja:"コントロール レゾナント", ko:"컨트롤 레조넌트", zh:"控制：共振"},
+  {en:"Grand Theft Auto VI", st:"Rockstar Games", img:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1210/dfc1e95389294e45ec95d8e5a14e0dc2fdf66e9b.png", ja:"グランド・セフト・オートVI", ko:"그랜드 테프트 오토 VI", zh:"侠盗猎车手VI"},
+  {en:"Mouse: P.I. for Hire", st:"Fumi Games", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2416450/capsule_616x353.jpg", ja:"マウス: P.I. フォー・ハイア", ko:"마우스: P.I. 포 하이어", zh:"鼠鼠侦探"},
+  {en:"Phantom Blade Zero", st:"S-GAME", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/4113bcadbb9c5f5aea6c0ebfd6f5bb1cd2d4f45d/header.jpg", ja:"ファントム ブレード ゼロ", ko:"팬텀 블레이드 제로", zh:"影之刃零"},
+  {en:"The Legend of Zelda: Ocarina of Time", st:"Nintendo", img:"https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_1.5/c_scale,w_700/ncom/software/switch-2/70010000114087/desc/1e5ee8ff0b98a49dfce5da3f2a1aecf5b1da7b1ed2bac8a2c5eb8b0b5e3f0ce", ja:"ゼルダの伝説 時のオカリナ", ko:"젤다의 전설 시간의 오카리나", zh:"塞尔达传说：时之笛"}
+ ]},
+ {en:"Best Score and Music", ja:"ベストスコア＆ミュージック", ko:"베스트 스코어 & 뮤직", zh:"最佳配乐与音乐", noms:[
+  {en:"Ace Combat 8: Wings of Theve", st:"Bandai Namco", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115420/03d1e3f46f0e2e4e02e3c35e08ac7b1cc2c6a2a/header.jpg", ja:"エースコンバット8 ウィングス・オブ・ティーヴ", ko:"에이스 컴뱃 8 윙스 오브 티브", zh:"皇牌空战8：希孚之翼"},
+  {en:"Grand Theft Auto VI", st:"Rockstar Games", img:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1210/dfc1e95389294e45ec95d8e5a14e0dc2fdf66e9b.png", ja:"グランド・セフト・オートVI", ko:"그랜드 테프트 오토 VI", zh:"侠盗猎车手VI"},
+  {en:"Mixtape", st:"Beethoven & Dinosaur", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669940/e6d72d4d5f4f6d5d72c28e69d7fb1ef4ebc0fb4b/header.jpg", ja:"ミックステープ", ko:"믹스테이프", zh:"Mixtape 混音带"},
+  {en:"Phantom Blade Zero", st:"S-GAME", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/4113bcadbb9c5f5aea6c0ebfd6f5bb1cd2d4f45d/header.jpg", ja:"ファントム ブレード ゼロ", ko:"팬텀 ブレード ゼロ", zh:"影之刃零"},
+  {en:"The Legend of Zelda: Ocarina of Time", st:"Nintendo", img:"https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_1.5/c_scale,w_700/ncom/software/switch-2/70010000114087/desc/1e5ee8ff0b98a49dfce5da3f2a1aecf5b1da7b1ed2bac8a2c5eb8b0b5e3f0ce", ja:"ゼルダの伝説 時のオカリナ", ko:"젤다의 전설 시간의 오카리나", zh:"塞尔达传说：时之笛"}
+ ]},
+ {en:"Most Anticipated Game", ja:"最も期待されるゲーム", ko:"가장 기대되는 게임", zh:"最受期待游戏", noms:[
+  {en:"Fable", st:"Playground Games", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115250/4113bcadbb9c5f5aea6c0ebfd6f5bb1cd2d4f45d/header.jpg", ja:"フェイブル", ko:"페이블", zh:"神鬼寓言"},
+  {en:"Final Fantasy VII Revelation", st:"Square Enix", img:"https://upload.wikimedia.org/wikipedia/en/9/92/Final_Fantasy_VII_Rebirth.png", ja:"ファイナルファンタジーVII レバレーション", ko:"파이널 판타지 VII 레버레이션", zh:"最终幻想VII：启示"},
+  {en:"God of War Laufey", st:"Santa Monica Studio", img:"https://image.api.playstation.com/vulcan/ap/rnd/202510/2806/4bf6b1a5c3df4c28e9c9bf7d9b8a9c8e4a2b3e4f5a6b7c8d9e0f.png", ja:"ゴッド・オブ・ウォー ラウフェイ", ko:"갓 오브 워 라우페이", zh:"战神：劳菲"},
+  {en:"Resident Evil Veronica", st:"Capcom", img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764210/4f3eddfa58dd8e0a54e2f53cbccbe9eab6d9e48f/header.jpg", ja:"バイオハザード ベロニカ", ko:"바이오하자드 베로니카", zh:"生化危机：维罗妮卡"},
+  {en:"The Witcher 4", st:"CD PROJEKT RED", img:"https://upload.wikimedia.org/wikipedia/commons/9/94/The_Witcher_IV_logo.png", ja:"ウィッチャー4", ko:"더 위쳐 4", zh:"巫师4"}
+ ]}
 ];
 const I18N = {
- en:{title:"MY TGA 2026 PICKS", sub:"Pick the winners of The Game Awards 2026 in 6 categories.<br>Your prediction card is made to share with the world.",
-     hint:"Tap one nominee", back:"← Back", namePh:"Your name (optional, shown on the card)",
-     share:"𝕏 Post my picks", dl:"Download card image", again:"Start over", shareBtn:"📣 Share with friends", copy:"🔗 Copy my card link", copied:"Copied!",
-     shared:"This card was shared with you. Think you can do better?", kumamaNote:"🐻 This is Kumama's card. Can you beat these picks?",
-     playMine:"Make my own picks", challenge:"🐻 See Kumama's picks — think you can beat them?",
-     until:"until the show", showLocal:"Show starts", days:"d", hours:"h", mins:"m", secs:"s",
-     cardBy:"'s predictions", cardTitle:"MY TGA 2026 PICKS",
-     tweet:"My #TheGameAwards 2026 predictions are in! 🏆\nGOTY: {goty}\nThink yours are better? Make your card 👇\n#TGA2026 #GOTY",
-     foot:"Unofficial fan-made prediction game by Kiki and Kumama AI/GAME LAB.<br>Not affiliated with The Game Awards. Nominees: The Game Awards 2026 official list. Game artwork: respective publishers."},
- ja:{title:"僕のTGA 2026 PICKS", sub:"The Game Awards 2026の6部門の勝者を予想しよう。<br>予想カードを作って、世界にシェアできます。",
-     hint:"1つタップして選ぶ", back:"← もどる", namePh:"名前（任意・カードに表示されます）",
-     share:"𝕏 予想をポストする", dl:"カード画像を保存", again:"最初からやり直す", shareBtn:"📣 友だちにシェア", copy:"🔗 カードのリンクをコピー", copied:"コピーしたよ！",
-     shared:"この予想カードがシェアされました。あなたの予想は？", kumamaNote:"🐻 これはクママの予想カード。勝てる？",
-     playMine:"自分の予想を作る", challenge:"🐻 クママの予想を見る — 勝てるかな？",
-     until:"開催まで", showLocal:"開始", days:"日", hours:"時間", mins:"分", secs:"秒",
-     cardBy:"さんの予想", cardTitle:"僕の TGA 2026 PICKS",
-     tweet:"僕のThe Game Awards 2026予想カードを作ったよ🏆\nGOTY予想：{goty}\nあなたの予想は？👇\n#TheGameAwards #TGA2026",
-     foot:"Kiki and Kumama AI/GAME LABによる非公式ファンメイド予想ゲームです。<br>The Game Awards公式とは関係ありません。候補は公式ノミネート一覧に基づきます。ゲーム画像：各パブリッシャー。"},
- ko:{title:"나의 TGA 2026 PICKS", sub:"The Game Awards 2026, 6개 부문의 수상작을 예측해 보세요.<br>예측 카드를 만들어 전 세계와 공유할 수 있습니다.",
-     hint:"후보를 하나 탭하세요", back:"← 뒤로", namePh:"이름 (선택, 카드에 표시됩니다)",
-     share:"𝕏 내 예측 올리기", dl:"카드 이미지 저장", again:"처음부터 다시", shareBtn:"📣 친구에게 공유", copy:"🔗 카드 링크 복사", copied:"복사 완료!",
-     shared:"이 예측 카드가 공유되었습니다. 당신의 예측은?", kumamaNote:"🐻 이건 쿠마마의 예측 카드예요. 이길 수 있을까요?",
-     playMine:"내 예측 만들기", challenge:"🐻 쿠마마의 예측 보기 — 이길 수 있을까?",
-     until:"쇼까지", showLocal:"시작", days:"일", hours:"시간", mins:"분", secs:"초",
-     cardBy:"님의 예측", cardTitle:"나의 TGA 2026 PICKS",
-     tweet:"나의 The Game Awards 2026 예측 카드를 만들었어요🏆\nGOTY 예측: {goty}\n당신의 예측은? 👇\n#TheGameAwards #TGA2026",
-     foot:"Kiki and Kumama AI/GAME LAB의 비공식 팬메이드 예측 게임입니다.<br>The Game Awards 공식과는 관련이 없습니다. 게임 아트워크: 각 퍼블리셔."},
- zh:{title:"我的TGA 2026 PICKS", sub:"来预测 The Game Awards 2026 六大奖项的赢家吧。<br>制作你的预测卡，分享给全世界。",
-     hint:"点选一个候选", back:"← 返回", namePh:"你的名字（可选，会显示在卡片上）",
-     share:"𝕏 发布我的预测", dl:"保存卡片图片", again:"重新开始", shareBtn:"📣 分享给朋友", copy:"🔗 复制卡片链接", copied:"已复制！",
-     shared:"有人和你分享了这张预测卡。你的预测呢？", kumamaNote:"🐻 这是熊妈妈的预测卡。你能赢吗？",
-     playMine:"制作我的预测", challenge:"🐻 看看熊妈妈的预测 — 你能赢吗？",
-     until:"距离开幕", showLocal:"开始", days:"天", hours:"小时", mins:"分", secs:"秒",
-     cardBy:" 的预测", cardTitle:"我的 TGA 2026 PICKS",
-     tweet:"我的 The Game Awards 2026 预测卡做好了🏆\nGOTY 预测：{goty}\n你的预测呢？👇\n#TheGameAwards #TGA2026",
-     foot:"Kiki and Kumama AI/GAME LAB 制作的非官方粉丝预测游戏。<br>与 The Game Awards 官方无关。游戏图片：各发行商。"}
+ en:{title:"MY TGA 2026 PICKS", host:"<b>Your host: Kumama 🧸</b><br>Six categories, six big calls. Make your picks — the world is watching!", sub:"Pick the winners of The Game Awards 2026 in 6 categories.<br>Your prediction card is made to share with the world.",
+  cdPre:"The show starts in ", cdDays:"d ", started:"The show has begun! Enjoy the night.", make:"Make my prediction card", left:n=>n>0?n+" more pick"+(n>1?"s":"")+" to go":"All picked!",
+  done:"Your card is ready!", namePh:"Your name (optional)", post:"Post to X", dl:"Save card image", share:"Share", copy:"Copy card link", copied:"Copied!", again:"Change my picks",
+  cardTitle:"MY TGA 2026 PICKS", cardBy:"'s picks", foot:"A fan-made prediction game by Kiki and Kumama AI/GAME LAB.<br>Not affiliated with The Game Awards.",
+  shareText:p=>"My #TheGameAwards 2026 picks are in! GOTY: "+p+" — what's yours?", challenge:"🐻 See Kumama's picks and make yours",
+  shared:"A friend shared their picks with you:", sharedKumama:"🧸 This is Kumama's card — can you beat these picks?"},
+ ja:{title:"僕のTGA 2026 PICKS", host:"<b>司会はクママ🧸</b><br>6部門、全部当てるのはきみだ。さあ予想して、世界に自慢しよう！", sub:"The Game Awards 2026の6部門の勝者を予想しよう。<br>予想カードを作って、世界にシェアできます。",
+  cdPre:"授賞式まで あと ", cdDays:"日 ", started:"授賞式が始まりました！", make:"予想カードを作る", left:n=>n>0?"あと"+n+"部門":"全部選んだ！",
+  done:"カードができた！", namePh:"名前（任意）", post:"Xに投稿", dl:"カード画像を保存", share:"シェア", copy:"カードのリンクをコピー", copied:"コピーした！", again:"選び直す",
+  cardTitle:"僕のTGA 2026 PICKS", cardBy:" の予想", foot:"キキとクママのAI/GAME LABによるファンメイド予想ゲームです。<br>The Game Awards公式とは関係ありません。",
+  shareText:p=>"僕の #TheGameAwards 2026予想！ GOTYは "+p+"。きみはどう予想する？", challenge:"🐻 クママの予想を見る",
+  shared:"友だちの予想カードが届きました：", sharedKumama:"🧸 これはクママの予想カード。この予想を超えられる？"},
+ ko:{title:"나의 TGA 2026 PICKS", host:"<b>진행은 쿠마마 🧸</b><br>6개 부문, 당신의 예측을 보여주세요. 전 세계가 보고 있어요!", sub:"The Game Awards 2026, 6개 부문의 수상작을 예측해 보세요.<br>예측 카드를 만들어 전 세계와 공유할 수 있습니다.",
+  cdPre:"시상식까지 ", cdDays:"일 ", started:"시상식이 시작됐습니다!", make:"예측 카드 만들기", left:n=>n>0?n+"개 부문 남음":"전부 골랐어요!",
+  done:"카드가 완성됐어요!", namePh:"이름 (선택)", post:"X에 게시", dl:"카드 이미지 저장", share:"공유", copy:"카드 링크 복사", copied:"복사 완료!", again:"다시 고르기",
+  cardTitle:"나의 TGA 2026 PICKS", cardBy:"님의 예측", foot:"Kiki and Kumama AI/GAME LAB의 팬 메이드 예측 게임입니다.<br>The Game Awards 공식과는 무관합니다.",
+  shareText:p=>"나의 #TheGameAwards 2026 예측! GOTY는 "+p+". 당신의 예측은?", challenge:"🐻 쿠마마의 예측 보기",
+  shared:"친구의 예측 카드가 도착했어요:", sharedKumama:"🧸 이건 쿠마마의 예측 카드예요. 이 예측을 이길 수 있나요?"},
+ zh:{title:"我的TGA 2026 PICKS", host:"<b>主持人：熊妈妈 🧸</b><br>六大奖项，由你来预测。让全世界看看你的眼光！", sub:"来预测 The Game Awards 2026 六大奖项的赢家吧。<br>制作你的预测卡，分享给全世界。",
+  cdPre:"距离颁奖典礼还有 ", cdDays:"天 ", started:"颁奖典礼已经开始！", make:"生成我的预测卡", left:n=>n>0?"还剩"+n+"个奖项":"全部选好了！",
+  done:"预测卡完成！", namePh:"你的名字（可选）", post:"发布到 X", dl:"保存卡片图片", share:"分享", copy:"复制卡片链接", copied:"已复制！", again:"重新选择",
+  cardTitle:"我的TGA 2026 PICKS", cardBy:" 的预测", foot:"Kiki and Kumama AI/GAME LAB 制作的粉丝预测游戏。<br>与 The Game Awards 官方无关。",
+  shareText:p=>"我的 #TheGameAwards 2026 预测！年度游戏是 "+p+"，你的预测呢？", challenge:"🐻 看看熊妈妈的预测",
+  shared:"朋友分享了他的预测卡：", sharedKumama:"🧸 这是熊妈妈的预测卡，你能超过这个预测吗？"}
 };
-const KUMAMA_PICKS = "221314";
-let lang = (navigator.language||"en").slice(0,2);
-if(!I18N[lang]) lang = "en";
-let picks = [], step = 0;
+let lang = "en";
+const picks = new Array(CATS.length).fill(null);
 const $ = id => document.getElementById(id);
-const SHOW = new Date("2026-12-11T09:30:00+09:00");
-
-function t(){ return I18N[lang]; }
-function catName(c){ return lang==="ja"?c.ja:(lang==="ko"?c.ko:(lang==="zh"?c.zh:c.en)); }
-function nomName(n){ return lang==="ja"&&n.ja?n.ja:(lang==="zh"&&n.zh?n.zh:n.en); }
-
-function applyLang(){
-  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
-  $("mainTitle").textContent = t().title;
-  $("subtitle").innerHTML = t().sub;
-  $("footer").innerHTML = t().foot;
-  $("backBtn").textContent = t().back;
-  $("nameInput").placeholder = t().namePh;
-  $("shareX").textContent = t().share;
-  $("dlBtn").textContent = t().dl;
-  $("againBtn").textContent = t().again;
-  $("shareBtn").textContent = t().shareBtn;
-  $("copyBtn").textContent = t().copy;
-  $("challengeLink").textContent = t().challenge;
-  $("playMine").textContent = t().playMine;
-  tick(); renderStep(); if(picks.length===CATS.length && !$("resultBox").classList.contains("hidden")) drawResult();
+const t = () => I18N[lang];
+const nomName = n => (lang==="en" ? n.en : (n[lang] || n.en));
+const catName = c => (lang==="en" ? c.en : (c[lang] || c.en));
+function renderCats(){
+  const main = $("cats"); main.innerHTML = "";
+  CATS.forEach((c,ci)=>{
+    const sec = document.createElement("section"); sec.className = "cat";
+    const h = document.createElement("h2");
+    h.textContent = catName(c);
+    if(lang!=="en"){ const s=document.createElement("span"); s.className="en"; s.textContent=c.en; h.appendChild(s); }
+    sec.appendChild(h);
+    const by = document.createElement("div"); by.className="by"; by.textContent = t().cardBy==="'s picks" ? "Tap one nominee" : ""; sec.appendChild(by);
+    const opts = document.createElement("div"); opts.className="opts";
+    c.noms.forEach((n,ni)=>{
+      const b = document.createElement("button"); b.className = "opt" + (picks[ci]===ni ? " sel" : "");
+      const im = document.createElement("img"); im.src = n.img; im.alt=""; im.loading="lazy"; im.onerror=()=>{im.style.display="none"};
+      const tt = document.createElement("span"); tt.className="tt"; tt.textContent = nomName(n);
+      const sm = document.createElement("small"); sm.textContent = n.st; tt.appendChild(sm);
+      b.appendChild(im); b.appendChild(tt);
+      b.onclick = ()=>{ picks[ci]=ni; renderCats(); updateBar(); };
+      opts.appendChild(b);
+    });
+    sec.appendChild(opts); main.appendChild(sec);
+  });
+}
+function updateBar(){
+  const left = picks.filter(p=>p===null).length;
+  $("makeBtn").disabled = left>0;
+  $("makeBtn").textContent = t().make;
+  $("leftHint").textContent = t().left(left);
 }
 function tick(){
-  const now = new Date(); let d = SHOW - now;
-  const local = SHOW.toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  if(d <= 0){ $("countdown").textContent = "🔴 LIVE — Dec 10 / 11"; return; }
-  const dd=Math.floor(d/864e5), hh=Math.floor(d/36e5)%24, mm=Math.floor(d/6e4)%60, ss=Math.floor(d/1e3)%60;
-  $("countdown").textContent = `⏳ ${dd}${t().days} ${hh}${t().hours} ${mm}${t().mins} ${ss}${t().secs} ${t().until} · ${t().showLocal}: ${local}`;
+  const now = new Date(); let diff = EVENT - now;
+  if(diff <= 0){ $("countdown").textContent = t().started; return; }
+  const d = Math.floor(diff/86400000); diff -= d*86400000;
+  const h = Math.floor(diff/3600000); diff -= h*3600000;
+  const m = Math.floor(diff/60000); const s = Math.floor((diff-m*60000)/1000);
+  const pad = n => String(n).padStart(2,"0");
+  $("countdown").innerHTML = "⏰ " + t().cdPre + "<span>" + (d>0 ? d + t().cdDays : "") + pad(h)+":"+pad(m)+":"+pad(s) + "</span> (" + EVENT.toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}) + ")";
 }
 setInterval(tick, 1000);
-
-function renderDots(){
-  $("dots").innerHTML = CATS.map((c,i)=>`<div class="dot ${picks[i]!=null?"done":""} ${i===step?"now":""}"></div>`).join("");
+const imgCache = {};
+function loadImg(key, src, cors){
+  if(imgCache[key]) return imgCache[key];
+  imgCache[key] = new Promise(res=>{
+    const im = new Image();
+    if(cors) im.crossOrigin = "anonymous";
+    im.onload = ()=>res(im);
+    im.onerror = ()=>res(null);
+    im.src = src;
+  });
+  return imgCache[key];
 }
-function renderStep(){
-  renderDots();
-  if(step >= CATS.length) return;
-  const c = CATS[step];
-  $("catBox").innerHTML = `<h2>${step+1}. ${catName(c)}</h2><p class="hint">${t().hint}</p>` +
-    c.noms.map((n,i)=>`<button class="nom" data-i="${i}"><img src="${n.img}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="nm">${nomName(n)}<small>${n.sub}</small></span></button>`).join("");
-  document.querySelectorAll(".nom").forEach(b=>b.onclick=()=>{ picks[step]=+b.dataset.i; step++; if(step<CATS.length) renderStep(); else showResult(); });
-  $("backBtn").style.visibility = step>0 ? "visible" : "hidden";
+async function prepCardImages(){
+  const jobs = [loadImg("hero","assets/hero-stage.png",false)];
+  CATS.forEach((c,i)=>{ const n = c.noms[picks[i]]; if(n) jobs.push(loadImg("nom:"+n.en, n.img, true)); });
+  await Promise.all(jobs);
 }
-$("backBtn").onclick = ()=>{ if(step>0){ step--; picks.length = step; $("resultBox").classList.add("hidden"); $("gameBox").classList.remove("hidden"); renderStep(); } };
-
-function encodePicks(){ return picks.join(""); }
-function shareURL(){ return location.origin + location.pathname + "?p=" + encodePicks(); }
-
-function drawCard(cv, name){
+function drawCover(x, im, dx, dy, dw, dh){
+  const s = Math.max(dw/im.width, dh/im.height);
+  const sw = dw/s, sh = dh/s, sx = (im.width-sw)/2, sy = (im.height-sh)/2;
+  x.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+}
+async function drawCard(cv, name){
+  await prepCardImages();
   const x = cv.getContext("2d");
-  const g = x.createLinearGradient(0,0,0,630); g.addColorStop(0,"#241239"); g.addColorStop(.72,"#120a24"); g.addColorStop(1,"#5c0a1c");
+  const hero = await imgCache["hero"];
+  if(hero){ x.imageSmoothingEnabled = false; drawCover(x, hero, 0, 0, 1200, 630); x.imageSmoothingEnabled = true; }
+  else { const g0 = x.createLinearGradient(0,0,0,630); g0.addColorStop(0,"#241239"); g0.addColorStop(1,"#5c0a1c"); x.fillStyle = g0; x.fillRect(0,0,1200,630); }
+  const g = x.createLinearGradient(0,0,0,630); g.addColorStop(0,"rgba(10,7,20,.88)"); g.addColorStop(.6,"rgba(10,7,20,.82)"); g.addColorStop(1,"rgba(40,4,14,.88)");
   x.fillStyle = g; x.fillRect(0,0,1200,630);
-  x.fillStyle = "rgba(245,197,66,.5)";
-  const sp=[[80,70],[1120,60],[180,560],[1040,540],[600,44],[90,300],[1110,320],[300,80],[900,90]];
-  sp.forEach(([sx,sy])=>{ x.beginPath(); x.moveTo(sx,sy-9); x.lineTo(sx+3,sy-3); x.lineTo(sx+9,sy); x.lineTo(sx+3,sy+3); x.lineTo(sx,sy+9); x.lineTo(sx-3,sy+3); x.lineTo(sx-9,sy); x.lineTo(sx-3,sy-3); x.closePath(); x.fill(); });
   x.strokeStyle = "#f5c542"; x.lineWidth = 7; x.strokeRect(14,14,1172,602);
   x.strokeStyle = "rgba(245,197,66,.55)"; x.lineWidth = 2; x.strokeRect(30,30,1140,570);
   x.textAlign = "center";
-  x.fillStyle = "#f5c542"; x.font = "900 52px 'Segoe UI',sans-serif";
-  x.fillText("🏆 " + t().cardTitle, 600, 96);
-  x.fillStyle = "#f5f2fa"; x.font = "600 26px 'Segoe UI',sans-serif";
-  x.fillText(name ? name + t().cardBy : "Kiki and Kumama AI/GAME LAB", 600, 138);
+  x.fillStyle = "#f5c542"; x.font = "900 50px 'Segoe UI',sans-serif";
+  x.fillText("🏆 " + t().cardTitle, 600, 92);
+  x.fillStyle = "#f5f2fa"; x.font = "600 25px 'Segoe UI',sans-serif";
+  x.fillText(name ? name + t().cardBy : "Kiki and Kumama AI/GAME LAB", 600, 132);
   x.textAlign = "left";
-  CATS.forEach((c,i)=>{
-    const y = 198 + i*68;
-    x.fillStyle = "#a79cc4"; x.font = "600 20px 'Segoe UI',sans-serif";
-    x.fillText((lang==="en"?c.en:catName(c)).toUpperCase().slice(0,34), 72, y);
-    x.fillStyle = "#ffdf7e"; x.font = "800 30px 'Segoe UI',sans-serif";
-    x.fillText(CATS[i].noms[picks[i]].en, 72, y+36);
-  });
+  for(let i=0;i<CATS.length;i++){
+    const c = CATS[i], n = c.noms[picks[i]];
+    const top = 168 + i*70;
+    const im = await imgCache["nom:"+n.en];
+    let tx = 72;
+    if(im){
+      x.save(); x.beginPath(); x.roundRect(64, top, 118, 62, 8); x.clip();
+      drawCover(x, im, 64, top, 118, 62); x.restore();
+      x.strokeStyle = "rgba(245,197,66,.7)"; x.lineWidth = 2; x.beginPath(); x.roundRect(64, top, 118, 62, 8); x.stroke();
+      tx = 204;
+    }
+    x.fillStyle = "#cbbfea"; x.font = "600 19px 'Segoe UI',sans-serif";
+    x.fillText((lang==="en"?c.en:catName(c)).toUpperCase().slice(0,34), tx, top+22);
+    x.fillStyle = "#ffdf7e"; x.font = "800 29px 'Segoe UI',sans-serif";
+    x.fillText(n.en, tx, top+54);
+  }
   x.textAlign = "center"; x.fillStyle = "#e8ddc0"; x.font = "20px 'Segoe UI',sans-serif";
-  x.fillText("🌿 kkgamelab.github.io/tga-picks · #TheGameAwards 🌿", 600, 590);
+  x.fillText("🌿 kkgamelab.github.io/tga-picks · #TheGameAwards 🌿", 600, 606);
+}
+function picksCode(){ return picks.join(""); }
+function shareURL(){ return location.origin + location.pathname + "?p=" + picksCode(); }
+function updateShareLinks(){
+  const goty = CATS[0].noms[picks[0]].en;
+  const text = t().shareText(goty);
+  $("postX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(shareURL());
+  $("dlBtn").href = $("card").toDataURL("image/png");
 }
 function confetti(){
-  const colors=["#f5c542","#ffdf7e","#c8102e","#ffffff","#ff5d73"];
-  for(let i=0;i<90;i++){
-    const d=document.createElement("div"); d.className="confetti";
-    d.style.left=(Math.random()*100)+"vw";
-    d.style.background=colors[i%colors.length];
-    d.style.animationDuration=(1.8+Math.random()*1.6)+"s";
-    d.style.animationDelay=(Math.random()*0.5)+"s";
-    d.style.transform="rotate("+(Math.random()*360)+"deg)";
-    document.body.appendChild(d); setTimeout(()=>d.remove(),4200);
-  }
+  const old = document.getElementById("confetti"); if(old) old.remove();
+  const cv = document.createElement("canvas"); cv.id = "confetti"; document.body.appendChild(cv);
+  cv.width = innerWidth; cv.height = innerHeight;
+  const x = cv.getContext("2d");
+  const cols = ["#f5c542","#ffdf7e","#c8102e","#ffffff","#7ab8ff"];
+  const ps = Array.from({length:130},()=>({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5, w:5+Math.random()*6, h:8+Math.random()*8, vy:2+Math.random()*3.2, vx:-1+Math.random()*2, r:Math.random()*Math.PI, vr:-.1+Math.random()*.2, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const start = performance.now();
+  (function frame(now){
+    const el = now - start;
+    x.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{ p.y+=p.vy; p.x+=p.vx+Math.sin(el/300+p.r)*.6; p.r+=p.vr;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); });
+    if(el < 3400) requestAnimationFrame(frame); else cv.remove();
+  })(start);
 }
 function showResult(){
-  $("gameBox").classList.add("hidden");
-  $("resultBox").classList.remove("hidden");
-  drawResult(); updateShare(); confetti();
+  $("result").style.display = "block";
+  $("bar").style.display = "none";
+  drawResult(); confetti();
+  $("result").scrollIntoView({behavior:"smooth"});
 }
-function drawResult(){ drawCard($("card"), $("nameInput").value.trim()); }
-function tweetText(){
-  const goty = CATS[0].noms[picks[0]].en;
-  return t().tweet.replace("{goty}", goty);
+function drawResult(){
+  drawCard($("card"), $("nameIn").value.trim());
+  updateShareLinks();
 }
-function updateShare(){
-  $("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText()) + "&url=" + encodeURIComponent(shareURL());
-}
-$("nameInput").addEventListener("input", ()=>{ drawResult(); });
-$("dlBtn").onclick = ()=>{ const a=document.createElement("a"); a.download="tga2026-picks.png"; a.href=$("card").toDataURL("image/png"); a.click(); };
+$("makeBtn").onclick = showResult;
+$("nameIn").addEventListener("input", drawResult);
+$("againBtn").onclick = ()=>{ $("result").style.display="none"; $("bar").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); };
 $("shareBtn").onclick = async ()=>{
-  const data = {title: document.title, text: tweetText(), url: shareURL()};
-  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
-  else { try{ await navigator.clipboard.writeText(data.text + "\n" + data.url); $("shareBtn").textContent = t().copied; setTimeout(()=>{$("shareBtn").textContent=t().shareBtn},1800); }catch(e){} }
+  const url = shareURL(); const goty = CATS[0].noms[picks[0]].en; const text = t().shareText(goty);
+  if(navigator.share){ try{ await navigator.share({title:document.title, text:text, url:url}); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(text + " " + url); $("shareBtn").textContent = t().copied; setTimeout(()=>($("shareBtn").textContent = t().share), 1600); }catch(e){} }
 };
 $("copyBtn").onclick = async ()=>{
-  try{ await navigator.clipboard.writeText(shareURL()); $("copyBtn").textContent = t().copied; setTimeout(()=>{$("copyBtn").textContent=t().copy},1800); }catch(e){}
+  try{ await navigator.clipboard.writeText(shareURL()); $("copyBtn").textContent = t().copied; setTimeout(()=>($("copyBtn").textContent = t().copy), 1600); }catch(e){}
 };
-$("againBtn").onclick = ()=>{ picks=[]; step=0; $("nameInput").value=""; $("resultBox").classList.add("hidden"); $("gameBox").classList.remove("hidden"); renderStep(); };
-document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; applyLang(); });
+function applyLang(l){
+  lang = I18N[l] ? l : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
+  $("mainTitle").textContent = t().title;
+  $("subtitle").innerHTML = t().sub;
+  $("hostLine").innerHTML = t().host;
+  $("cardDone").textContent = t().done;
+  $("nameIn").placeholder = t().namePh;
+  $("postX").textContent = "𝕏 " + t().post;
+  $("dlBtn").textContent = "⬇ " + t().dl;
+  $("shareBtn").textContent = t().share;
+  $("copyBtn").textContent = t().copy;
+  $("againBtn").textContent = t().again;
+  $("challenge").innerHTML = '<a href="?p=' + KUMAMA_PICKS + '">' + t().challenge + "</a>";
+  $("foot").innerHTML = t().foot;
+  renderCats(); updateBar(); tick();
+  if($("result").style.display === "block") drawResult();
+}
+document.querySelectorAll("#langs button").forEach(b=> b.onclick = ()=>applyLang(b.dataset.lang));
 
+// shared card via ?p=
 (function(){
   const p = new URLSearchParams(location.search).get("p");
   if(p && /^[0-9]{6}$/.test(p)){
-    const arr = p.split("").map(Number);
-    const ok = arr.every((v,i)=> v < CATS[i].noms.length);
-    if(ok){ picks = arr; $("gameBox").classList.add("hidden"); $("sharedBox").classList.remove("hidden");
-      $("sharedNote").textContent = (p===KUMAMA_PICKS) ? t().kumamaNote : t().shared;
-      drawCard($("sharedCanvas"), ""); }
+    const ds = p.split("").map(Number);
+    if(ds.every((d,i)=> d < CATS[i].noms.length)){
+      ds.forEach((d,i)=> picks[i]=d);
+      const note = $("sharedNote");
+      note.textContent = (p === KUMAMA_PICKS) ? t().sharedKumama : t().shared;
+      note.style.display = "block";
+      setTimeout(showResult, 60);
+    }
   }
-  $("playMine").onclick = ()=>{ picks=[]; step=0; $("sharedBox").classList.add("hidden"); $("resultBox").classList.add("hidden"); $("gameBox").classList.remove("hidden"); history.replaceState(null,"",location.pathname); renderStep(); };
 })();
-applyLang();
+const bl = (navigator.language || "en").toLowerCase();
+applyLang(bl.startsWith("ja") ? "ja" : bl.startsWith("ko") ? "ko" : bl.startsWith("zh") ? "zh" : "en");
 </script>
 </body>
 </html>
