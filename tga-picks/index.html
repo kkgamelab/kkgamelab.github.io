@@ -72,13 +72,14 @@
   .btn.fb{background:#1877f2;color:#fff}
   .btn.th{background:#101010;color:#fff;border:1px solid #444}
   .btn.wa{background:#25d366;color:#0b3d20}
+  .btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
   .btn.x{background:#000;color:#fff;border:1px solid #333}
   .btn.dl{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414}
   .btn.share{background:var(--red);color:#fff}
   .btn.again{background:var(--card2);color:var(--text);border:1px solid var(--line)}
   .btn.ghost2{background:none;color:var(--gold2);border:1px solid var(--line)}
   .shared-note{text-align:center;color:var(--gold2);font-size:14px;margin-bottom:12px}
-  .shareHint{max-width:520px;margin:12px auto 0;color:var(--muted);font-size:12.5px;line-height:1.65;text-align:center}
+  .shareHint{max-width:520px;margin:10px auto 2px;color:var(--muted);font-size:12.5px;line-height:1.65;text-align:center}
   .challenge{display:block;text-align:center;margin-top:18px;color:var(--gold2);text-decoration:none;font-size:14px;border:1px dashed var(--gold);border-radius:12px;padding:12px;background:rgba(245,197,66,.06)}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px;line-height:1.7}
   .hidden{display:none}
@@ -121,9 +122,11 @@
   <div id="resultBox" class="hidden">
     <input class="name" id="nameInput" maxlength="24">
     <canvas id="card" width="1200" height="630"></canvas>
+    <p class="shareHint" id="shareHint"></p>
     <div class="btns">
       <button class="btn share" id="shareBtn"></button>
       <a class="btn x" id="shareX" target="_blank" rel="noopener"></a>
+      <button class="btn ig" id="igBtn">📸 Instagram</button>
       <button class="btn dl" id="dlBtn"></button>
       <button class="btn ghost2" id="copyBtn"></button>
       <button class="btn again" id="againBtn"></button>
@@ -134,7 +137,6 @@
       <a class="btn th" id="shareTH" target="_blank" rel="noopener">Threads</a>
       <a class="btn wa" id="shareWA" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <p class="shareHint" id="shareHint"></p>
     <a class="challenge" id="challengeLink" href="?p=221314"></a>
   </div>
 
@@ -208,7 +210,7 @@ const CATS = [
 const I18N = {
  en:{title:"MY TGA 2026 PICKS", host:"<b>Your host: Kumama 🧸</b><br>Six categories, six big calls. Make your picks — the world is watching!", sub:"Pick the winners of The Game Awards 2026 in 6 categories.<br>Your prediction card is made to share with the world.",
      hint:"Tap one nominee", back:"← Back", namePh:"Your name (optional, shown on the card)",
-     share:"𝕏 Post my picks", dl:"Download card image", again:"Start over", shareBtn:"📣 Share with friends", shareHint:"Tip: on your phone, “Share with friends” can send the card image straight to apps like X and Instagram. In the X web composer, attach the saved card image yourself.", copy:"🔗 Copy my card link", copied:"Copied!",
+     share:"𝕏 Post my picks", dl:"Download card image", again:"Start over", shareBtn:"📣 Share with friends", shareHint:"Tip: on your phone, “Share with friends” or the Instagram button can send the card with its image. In the X web composer, attach the saved card image yourself.", copy:"🔗 Copy my card link", copied:"Copied!",
      shared:"This card was shared with you. Think you can do better?", kumamaNote:"🐻 This is Kumama's card. Can you beat these picks?",
      playMine:"Make my own picks", challenge:"🐻 See Kumama's picks — think you can beat them?",
      until:"until the show", showLocal:"Show starts", days:"d", hours:"h", mins:"m", secs:"s",
@@ -217,7 +219,7 @@ const I18N = {
      foot:"Unofficial fan-made prediction game by Kiki and Kumama AI/GAME LAB.<br>Not affiliated with The Game Awards. Nominees: The Game Awards 2026 official list. Game artwork: respective publishers."},
  ja:{title:"僕のTGA 2026 PICKS", host:"<b>司会はクママ🧸</b><br>6部門、全部当てるのはきみだ。さあ予想して、世界に自慢しよう！", sub:"The Game Awards 2026の6部門の勝者を予想しよう。<br>予想カードを作って、世界にシェアできます。",
      hint:"1つタップして選ぶ", back:"← もどる", namePh:"名前（任意・カードに表示されます）",
-     share:"𝕏 予想をポストする", dl:"カード画像を保存", again:"最初からやり直す", shareBtn:"📣 友だちにシェア", shareHint:"ヒント：スマホの「友だちにシェア」なら、XやInstagramのアプリにカード画像つきで送れるよ。XのWeb投稿画面では、保存したカード画像を手動で添付してね。", copy:"🔗 カードのリンクをコピー", copied:"コピーしたよ！",
+     share:"𝕏 予想をポストする", dl:"カード画像を保存", again:"最初からやり直す", shareBtn:"📣 友だちにシェア", shareHint:"ヒント：スマホの「友だちにシェア」やInstagramボタンから、カード画像つきで送れるよ。XのWeb投稿画面では、保存したカード画像を手動で添付してね。", copy:"🔗 カードのリンクをコピー", copied:"コピーしたよ！",
      shared:"この予想カードがシェアされました。あなたの予想は？", kumamaNote:"🐻 これはクママの予想カード。勝てる？",
      playMine:"自分の予想を作る", challenge:"🐻 クママの予想を見る — 勝てるかな？",
      until:"開催まで", showLocal:"開始", days:"日", hours:"時間", mins:"分", secs:"秒",
@@ -226,7 +228,7 @@ const I18N = {
      foot:"Kiki and Kumama AI/GAME LABによる非公式ファンメイド予想ゲームです。<br>The Game Awards公式とは関係ありません。候補は公式ノミネート一覧に基づきます。ゲーム画像：各パブリッシャー。"},
  ko:{title:"나의 TGA 2026 PICKS", host:"<b>진행은 쿠마마 🧸</b><br>6개 부문, 당신의 예측을 보여주세요. 전 세계가 보고 있어요!", sub:"The Game Awards 2026, 6개 부문의 수상작을 예측해 보세요.<br>예측 카드를 만들어 전 세계와 공유할 수 있습니다.",
      hint:"후보를 하나 탭하세요", back:"← 뒤로", namePh:"이름 (선택, 카드에 표시됩니다)",
-     share:"𝕏 내 예측 올리기", dl:"카드 이미지 저장", again:"처음부터 다시", shareBtn:"📣 친구에게 공유", shareHint:"팁: 휴대폰의 ‘친구에게 공유’로는 X나 Instagram 앱에 카드 이미지를 바로 보낼 수 있어요. X 웹 작성 화면에서는 저장한 카드 이미지를 직접 첨부해 주세요.", copy:"🔗 카드 링크 복사", copied:"복사 완료!",
+     share:"𝕏 내 예측 올리기", dl:"카드 이미지 저장", again:"처음부터 다시", shareBtn:"📣 친구에게 공유", shareHint:"팁: 휴대폰의 ‘친구에게 공유’나 Instagram 버튼으로 카드 이미지를 함께 보낼 수 있어요. X 웹 작성 화면에서는 저장한 카드 이미지를 직접 첨부해 주세요.", copy:"🔗 카드 링크 복사", copied:"복사 완료!",
      shared:"이 예측 카드가 공유되었습니다. 당신의 예측은?", kumamaNote:"🐻 이건 쿠마마의 예측 카드예요. 이길 수 있을까요?",
      playMine:"내 예측 만들기", challenge:"🐻 쿠마마의 예측 보기 — 이길 수 있을까?",
      until:"쇼까지", showLocal:"시작", days:"일", hours:"시간", mins:"분", secs:"초",
@@ -235,7 +237,7 @@ const I18N = {
      foot:"Kiki and Kumama AI/GAME LAB의 비공식 팬메이드 예측 게임입니다.<br>The Game Awards 공식과는 관련이 없습니다. 게임 아트워크: 각 퍼블리셔."},
  zh:{title:"我的TGA 2026 PICKS", host:"<b>主持人：库玛玛 🧸</b><br>六大奖项，由你来预测。让全世界看看你的眼光！", sub:"来预测 The Game Awards 2026 六大奖项的赢家吧。<br>制作你的预测卡，分享给全世界。",
      hint:"点选一个候选", back:"← 返回", namePh:"你的名字（可选，会显示在卡片上）",
-     share:"𝕏 发布我的预测", dl:"保存卡片图片", again:"重新开始", shareBtn:"📣 分享给朋友", shareHint:"小提示：手机上用“分享给朋友”，可以直接把卡片图片发送到 X、Instagram 等应用。在 X 网页发帖时，请手动附上保存好的卡片图片。", copy:"🔗 复制卡片链接", copied:"已复制！",
+     share:"𝕏 发布我的预测", dl:"保存卡片图片", again:"重新开始", shareBtn:"📣 分享给朋友", shareHint:"小提示：在手机上用“分享给朋友”或 Instagram 按钮，可以连同卡片图片一起发送。在 X 网页发帖时，请手动附上保存好的卡片图片。", copy:"🔗 复制卡片链接", copied:"已复制！",
      shared:"有人和你分享了这张预测卡。你的预测呢？", kumamaNote:"🐻 这是库玛玛的预测卡。你能赢吗？",
      playMine:"制作我的预测", challenge:"🐻 看看库玛玛的预测 — 你能赢吗？",
      until:"距离开幕", showLocal:"开始", days:"天", hours:"小时", mins:"分", secs:"秒",
@@ -244,7 +246,7 @@ const I18N = {
      foot:"Kiki and Kumama AI/GAME LAB 制作的非官方粉丝预测游戏。<br>与 The Game Awards 官方无关。游戏图片：各发行商。"},
  tw:{title:"我的TGA 2026 PICKS", host:"<b>主持人：庫瑪瑪 🧸</b><br>六大獎項，由你來預測。讓全世界看看你的眼光！", sub:"來預測 The Game Awards 2026 六大獎項的贏家吧。<br>製作你的預測卡，分享給全世界。",
      hint:"點選一個候選", back:"← 返回", namePh:"你的名字（可選，會顯示在卡片上）",
-     share:"𝕏 發布我的預測", dl:"保存卡片圖片", again:"重新開始", shareBtn:"📣 分享給朋友", shareHint:"小提示：手機上用「分享給朋友」，可以直接把卡片圖片傳送到 X、Instagram 等應用程式。在 X 網頁發文時，請手動附上已保存的卡片圖片。", copy:"🔗 複製卡片連結", copied:"已複製！",
+     share:"𝕏 發布我的預測", dl:"保存卡片圖片", again:"重新開始", shareBtn:"📣 分享給朋友", shareHint:"小提示：在手機上用「分享給朋友」或 Instagram 按鈕，可以連同卡片圖片一起傳送。在 X 網頁發文時，請手動附上已保存的卡片圖片。", copy:"🔗 複製卡片連結", copied:"已複製！",
      shared:"有人和你分享了這張預測卡。你的預測呢？", kumamaNote:"🐻 這是庫瑪瑪的預測卡。你能贏嗎？",
      playMine:"製作我的預測", challenge:"🐻 看看庫瑪瑪的預測 — 你能贏嗎？",
      until:"距離開幕", showLocal:"開始", days:"天", hours:"小時", mins:"分", secs:"秒",
@@ -411,6 +413,22 @@ function updateShare(){
   $("shareWA").href = "https://wa.me/?text=" + st;
 }
 $("nameInput").addEventListener("input", ()=>{ drawResult(); });
+$("igBtn").onclick = async ()=>{
+  const url = shareURL(); const text = tweetText();
+  try{
+    const blob = await new Promise(r=>$("card").toBlob(r,"image/png"));
+    if(blob){
+      const file = new File([blob], "my-tga-2026-picks.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], text: text + "\n" + url}); return;
+      }
+    }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  const a = document.createElement("a");
+  a.download = "my-tga-2026-picks.png";
+  a.href = $("card").toDataURL("image/png");
+  a.click();
+};
 $("dlBtn").onclick = ()=>{ const a=document.createElement("a"); a.download="tga2026-picks.png"; a.href=$("card").toDataURL("image/png"); a.click(); };
 $("shareBtn").onclick = async ()=>{
   const url = shareURL(); const text = tweetText();
@@ -424,8 +442,8 @@ $("shareBtn").onclick = async ()=>{
     }
   }catch(e){ if(e && e.name==="AbortError") return; }
   if(navigator.share){ try{ await navigator.share({title: document.title, text: text, url: url}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
-  try{ await navigator.clipboard.writeText(text + "\n" + url); $("shareBtn").textContent = t().copied; setTimeout(()=>$("shareBtn").textContent=t().shareBtn,1800); }catch(e){}
 };
+if(!navigator.share) $("shareBtn").style.display = "none";
 $("copyBtn").onclick = async ()=>{
   const url = shareURL();
   const done = ()=>{ $("copyBtn").textContent = t().copied; setTimeout(()=>$("copyBtn").textContent=t().copy,1800); };
