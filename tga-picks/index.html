@@ -27,6 +27,10 @@
   .wrap{max-width:680px;margin:0 auto;position:relative}
   header{text-align:center;padding:16px 0 6px}
   .hero{width:100%;border-radius:18px;border:2px solid var(--gold);box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 30px rgba(245,197,66,.20);image-rendering:pixelated;display:block}
+  .heroWrap{position:relative}
+  .heroWrap::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:46%;border-radius:0 0 16px 16px;background:linear-gradient(180deg,rgba(8,5,16,0),rgba(8,5,16,.72) 78%);pointer-events:none}
+  .heroTitle{position:absolute;left:0;right:0;bottom:5.5%;z-index:2;text-align:center;padding:0 10px}
+  .heroTitle h1{filter:drop-shadow(0 3px 10px rgba(0,0,0,.85))}
   .stage{display:inline-block;padding:10px 26px 8px}
   .trophy{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(245,197,66,.55))}
   .hostrow{display:flex;align-items:center;gap:12px;max-width:520px;margin:14px auto 0;background:rgba(23,17,38,.88);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:left}
@@ -75,11 +79,9 @@
 <body>
 <div class="wrap">
   <header>
-    <img class="hero" src="assets/hero-stage.png" alt="The Game Awards stage">
-    <div class="stage">
-      <img class="trophy" src="assets/trophy.png" alt="">
-      <h1 id="mainTitle">MY TGA 2026 PICKS</h1>
-      <div class="laurel">🌿 ✦ 🌿</div>
+    <div class="heroWrap">
+      <img class="hero" src="assets/hero-stage.png" alt="The Game Awards stage">
+      <div class="heroTitle"><h1 id="mainTitle">MY TGA 2026 PICKS</h1></div>
     </div>
     <p class="sub" id="subtitle"></p>
     <div class="hostrow">
@@ -306,7 +308,7 @@ async function drawCard(cv, name){
   const hero = await imgCache["hero"];
   if(hero){ x.imageSmoothingEnabled = false; drawCover(x, hero, 0, 0, 1200, 630); x.imageSmoothingEnabled = true; }
   else { const g0 = x.createLinearGradient(0,0,0,630); g0.addColorStop(0,"#241239"); g0.addColorStop(1,"#5c0a1c"); x.fillStyle = g0; x.fillRect(0,0,1200,630); }
-  const g = x.createLinearGradient(0,0,0,630); g.addColorStop(0,"rgba(10,7,20,.88)"); g.addColorStop(.6,"rgba(10,7,20,.82)"); g.addColorStop(1,"rgba(40,4,14,.88)");
+  const g = x.createLinearGradient(0,0,0,630); g.addColorStop(0,"rgba(10,7,20,.90)"); g.addColorStop(.55,"rgba(10,7,20,.86)"); g.addColorStop(1,"rgba(40,4,14,.90)");
   x.fillStyle = g; x.fillRect(0,0,1200,630);
   x.strokeStyle = "#f5c542"; x.lineWidth = 7; x.strokeRect(14,14,1172,602);
   x.strokeStyle = "rgba(245,197,66,.55)"; x.lineWidth = 2; x.strokeRect(30,30,1140,570);
@@ -315,25 +317,31 @@ async function drawCard(cv, name){
   x.fillText("🏆 " + t().cardTitle, 600, 92);
   x.fillStyle = "#f5f2fa"; x.font = "600 25px 'Segoe UI',sans-serif";
   x.fillText(name ? name + t().cardBy : "Kiki and Kumama AI/GAME LAB", 600, 132);
-  x.textAlign = "left";
+  // 6 image panels in a 3x2 grid; category name as a framed band on top of each panel; no game titles
+  const gx=56, gy=156, gap=16, pw=(1200-gx*2-gap*2)/3, ph=196;
   for(let i=0;i<CATS.length;i++){
     const c = CATS[i], n = c.noms[picks[i]];
-    const top = 168 + i*70;
+    const px = gx + (i%3)*(pw+gap), py = gy + Math.floor(i/3)*(ph+gap);
     const im = await imgCache["nom:"+n.en];
-    let tx = 72;
-    if(im){
-      x.save(); x.beginPath(); x.roundRect(64, top, 118, 62, 8); x.clip();
-      drawCover(x, im, 64, top, 118, 62); x.restore();
-      x.strokeStyle = "rgba(245,197,66,.7)"; x.lineWidth = 2; x.beginPath(); x.roundRect(64, top, 118, 62, 8); x.stroke();
-      tx = 204;
-    }
-    x.fillStyle = "#cbbfea"; x.font = "600 19px 'Segoe UI',sans-serif";
-    x.fillText((lang==="en"?c.en:catName(c)).toUpperCase().slice(0,34), tx, top+22);
-    x.fillStyle = "#ffdf7e"; x.font = "800 29px 'Segoe UI',sans-serif";
-    x.fillText(n.en, tx, top+54);
+    x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 10); x.clip();
+    if(im) drawCover(x, im, px, py, pw, ph);
+    else { x.fillStyle = "#241a40"; x.fillRect(px, py, pw, ph); }
+    x.fillStyle = "rgba(8,5,16,.80)"; x.fillRect(px, py, pw, 42);
+    x.fillStyle = "#f5c542"; x.fillRect(px, py+42, pw, 2);
+    x.restore();
+    x.strokeStyle = "rgba(245,197,66,.85)"; x.lineWidth = 2.5; x.beginPath(); x.roundRect(px, py, pw, ph, 10); x.stroke();
+    let fs = 21; x.fillStyle = "#ffdf7e"; x.textAlign = "center";
+    const label = catName(c);
+    do { x.font = "800 " + fs + "px 'Segoe UI',sans-serif"; fs -= 1; } while(x.measureText(label).width > pw-16 && fs > 11);
+    x.fillText(label, px+pw/2, py+29);
   }
-  x.textAlign = "center"; x.fillStyle = "#e8ddc0"; x.font = "20px 'Segoe UI',sans-serif";
-  x.fillText("🌿 kkgamelab.github.io/tga-picks · #TheGameAwards 🌿", 600, 606);
+  // footer credit sits ON the bottom frame line (line knocked out behind the text)
+  const ft = "kkgamelab.github.io/tga-picks · #TheGameAwards";
+  x.font = "600 20px 'Segoe UI',sans-serif";
+  const fw = x.measureText(ft).width + 40;
+  x.fillStyle = "#0d0918"; x.beginPath(); x.roundRect(600-fw/2, 601, fw, 29, 8); x.fill();
+  x.fillStyle = "#e8ddc0"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(ft, 600, 617); x.textBaseline = "alphabetic";
 }
 function confetti(){
   const colors=["#f5c542","#ffdf7e","#c8102e","#ffffff","#ff5d73"];
